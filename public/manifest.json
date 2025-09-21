@@ -1,15 +1,18 @@
 {
   "manifest_version": 3,
-  "name": "A Modo Mio - Assistente atendimento whatsapp",
+  "name": "Skypper",
   "version": "1.0",
-  "description": "Access and manage message templates in WhatsApp Web.",
+  "description": "Skypper AD",
   "permissions": [
     "storage",
     "activeTab",
     "scripting"
   ],
   "host_permissions": [
-    "https://web.whatsapp.com/*"
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*",
+    "https://music.youtube.com/*",
+    "https://youtube.com/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -21,11 +24,14 @@
   "content_scripts": [
     {
       "matches": [
-        "https://web.whatsapp.com/*"
+        "*://*.youtube.com/*",
+        "https://youtube.com/*"
       ],
       "js": [
-        "main.js"
-      ]
+        "skipper.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
     }
   ],
   "web_accessible_resources": [
